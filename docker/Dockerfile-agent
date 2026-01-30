@@ -2,7 +2,7 @@
 ARG VERSION="dev"
 ARG REVISION="unknown"
 
-FROM --platform=$BUILDPLATFORM golang:1.25-trixie AS agent-builder
+FROM --platform=$BUILDPLATFORM dhi.io/golang:1.25-dev AS agent-builder
 ARG TARGETARCH
 ARG BUILD_TAGS="exclude_frontend"
 ARG VERSION="dev"
@@ -34,7 +34,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     -o /out/arcane-agent \
     ./cmd/main.go
 
-FROM debian:trixie-slim AS agent
+FROM dhi.io/debian-base:trixie AS agent
 ARG TARGETARCH
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl tzdata tar gzip \

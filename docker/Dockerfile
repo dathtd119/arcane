@@ -2,7 +2,7 @@
 ARG BUILD_TAGS=""
 
 # Stage 1: Build Frontend
-FROM --platform=$BUILDPLATFORM node:25-trixie-slim AS frontend-builder
+FROM --platform=$BUILDPLATFORM dhi.io/node:25-dev AS frontend-builder
 RUN npm install -g --force corepack@v0.34.5 && corepack enable
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -25,7 +25,7 @@ ENV NODE_OPTIONS="--max-old-space-size=4096"
 RUN pnpm -C frontend build
 
 # Stage 2: Build Backend
-FROM --platform=$BUILDPLATFORM golang:1.25-trixie AS backend-builder
+FROM --platform=$BUILDPLATFORM dhi.io/golang:1.25-dev AS backend-builder
 ARG TARGETARCH
 ARG BUILD_TAGS
 ARG VERSION="dev"
@@ -58,7 +58,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     ./cmd/main.go
 
 # Stage 3: Production Image
-FROM debian:trixie-slim AS runner
+FROM dhi.io/debian-base:trixie AS runner
 ARG TARGETARCH
 ARG VERSION
 ARG REVISION
